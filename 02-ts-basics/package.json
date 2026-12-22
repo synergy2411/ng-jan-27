@@ -1,0 +1,19 @@
+{
+  "name": "02-ts-basics",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "tsc && node dist/index.js",
+    "start:dev": "npm run watch && node dist/index.js"
+  },
+  "keywords": [],
+  "author": "Sumit K",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
