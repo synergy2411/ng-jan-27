@@ -61,3 +61,79 @@ let userPromise: FetchUserReturned = new Promise((resolve) =>
 
 type ResolvedUser = Awaited<FetchUserReturned>;
 let data: ResolvedUser = { id: 201, email: "test@test.com" };
+
+// DISCRIMINATED UNION - Narrow-down type
+// interface ApiResponse {
+//     status: "pending" | "success" | "error",
+//     response: string[],
+//     errorMessage : string
+// }
+
+// type PendingStatus = {
+//   status: "pending";
+// };
+
+// type SuccessStatus = {
+//   status: "success";
+//   data: string[];
+// };
+
+// type ErrorStatus = {
+//   status: "error";
+//   errorMessage: string;
+// };
+
+// type ResponseType = PendingStatus | SuccessStatus | ErrorStatus;
+
+// function handleResponse(response: ResponseType) {
+//   switch (response.status) {
+//     case "pending":
+//       return "Loading....";
+//     case "success":
+//       return `Data arrived with length : ${response.data.length}`;
+//     case "error":
+//       return `Error Caught with message : ${response.errorMessage}`;
+//   }
+// }
+
+// CUSTOM PREDICATE - "Parameter is <SOMETHING>"
+
+function isString(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+function logUpperCase(input: unknown) {
+  if (isString(input)) {
+    console.log("UpperCase : ", input.toUpperCase());
+  }
+  throw new Error("Not a String");
+}
+
+logUpperCase(201);
+
+interface UserProfile {
+  id: string;
+  name: string;
+}
+
+interface ApiError {
+  message: string;
+  code: number;
+}
+
+function isApiError(resp: unknown): resp is ApiError {
+  return (
+    typeof resp === "object" &&
+    resp !== null &&
+    "message" in resp &&
+    typeof (resp as ApiError).message === "string"
+  );
+}
+
+function handleResponse(response: UserProfile | ApiError) {
+  if (isApiError(response)) {
+    throw new Error("API response Error caught : " + response.message);
+  } else {
+    console.log("Welcome ", response.name);
+  }
+}

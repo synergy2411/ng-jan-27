@@ -20,7 +20,10 @@
 ### Utility Types
 
 - Object Transformation (pick, partial, omit, required, record etc)
-- Union & Nullability Type (exclude , extract, nonNullable)
+- Union & Nullability Type (exclude, extract, nonNullable)
 - Function & Async Helpers (returnType, parameters, awaited)
 
 ### Discriminated Union
+
+- Multiple objects share common literal property
+- Skips multiple null checks
