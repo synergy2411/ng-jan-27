@@ -98,42 +98,117 @@ let data: ResolvedUser = { id: 201, email: "test@test.com" };
 
 // CUSTOM PREDICATE - "Parameter is <SOMETHING>"
 
-function isString(value: unknown): value is string {
-  return typeof value === "string";
-}
+// function isString(value: unknown): value is string {
+//   return typeof value === "string";
+// }
 
-function logUpperCase(input: unknown) {
-  if (isString(input)) {
-    console.log("UpperCase : ", input.toUpperCase());
+// function logUpperCase(input: unknown) {
+//   if (isString(input)) {
+//     console.log("UpperCase : ", input.toUpperCase());
+//   }
+//   throw new Error("Not a String");
+// }
+
+// logUpperCase(201);
+
+// interface UserProfile {
+//   id: string;
+//   name: string;
+// }
+
+// interface ApiError {
+//   message: string;
+//   code: number;
+// }
+
+// function isApiError(resp: unknown): resp is ApiError {
+//   return (
+//     typeof resp === "object" &&
+//     resp !== null &&
+//     "message" in resp &&
+//     typeof (resp as ApiError).message === "string"
+//   );
+// }
+
+// function handleResponse(response: UserProfile | ApiError) {
+//   if (isApiError(response)) {
+//     throw new Error("API response Error caught : " + response.message);
+//   } else {
+//     console.log("Welcome ", response.name);
+//   }
+// }
+
+// CLASSES IN TYPESCRIPT
+
+class Person {
+  private name: string;
+  constructor(name: string) {
+    this.name = name;
   }
-  throw new Error("Not a String");
-}
-
-logUpperCase(201);
-
-interface UserProfile {
-  id: string;
-  name: string;
-}
-
-interface ApiError {
-  message: string;
-  code: number;
-}
-
-function isApiError(resp: unknown): resp is ApiError {
-  return (
-    typeof resp === "object" &&
-    resp !== null &&
-    "message" in resp &&
-    typeof (resp as ApiError).message === "string"
-  );
-}
-
-function handleResponse(response: UserProfile | ApiError) {
-  if (isApiError(response)) {
-    throw new Error("API response Error caught : " + response.message);
-  } else {
-    console.log("Welcome ", response.name);
+  protected getDetails() {
+    return this.name;
   }
 }
+
+class Student extends Person {
+  //   private studId: number;
+  private _enrolledIn: string = "";
+  private static numOfEnrollment = 0;
+
+  constructor(
+    private studId: number,
+    name: string,
+  ) {
+    super(name);
+    // this.studId = id;
+    Student.numOfEnrollment += 1;
+  }
+
+  get enrolledIn() {
+    return this._enrolledIn;
+  }
+
+  set enrolledIn(value: string) {
+    this._enrolledIn = value;
+  }
+
+  getDetails() {
+    return `Student ID : ${this.studId}
+        Student Name : ${super.getDetails()}
+        Enrolled In : ${this.enrolledIn}
+        Enrollment Number : #${Student.numOfEnrollment}
+        `;
+  }
+}
+
+let monica = new Student(199, "Monica Geller");
+monica.enrolledIn = "Awesome Angular Course";
+
+console.log(monica.getDetails());
+
+abstract class Recipe {
+  abstract prepare(): void;
+  abstract cook(): void;
+  abstract cleanUp(): void;
+
+  execute() {
+    this.prepare();
+    this.cook();
+    this.cleanUp();
+  }
+}
+
+class Tea extends Recipe {
+  prepare(): void {
+    console.log("Take tea leafs and sugar");
+  }
+  cook(): void {
+    console.log("boil the water");
+  }
+  cleanUp(): void {
+    console.log("clean up the dishes");
+  }
+}
+
+const t = new Tea();
+t.execute();
