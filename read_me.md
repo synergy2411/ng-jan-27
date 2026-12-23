@@ -1,6 +1,6 @@
 ### NodeJS project initialize
 
-> npm init -y [Generate packahe.json file]
+> npm init -y [Generate package.json file]
 > npm install typescript @types/node -D
 > npx tsc --init [Compilation Context - tsconfig.json]
 
@@ -8,3 +8,19 @@
 
 - Primitive : Number, String, Boolean, Symbol
 - Reference : Date, Array, Object, Function
+
+### ES6 - ECMA Script 6 / 2015 - ES2015
+
+- Classes
+- Arrow Function
+- Destructruing
+- Spread / Rest
+- Template Literals
+
+### Utility Types
+
+- Object Transformation (pick, partial, omit, required, record etc)
+- Union & Nullability Type (exclude , extract, nonNullable)
+- Function & Async Helpers (returnType, parameters, awaited)
+
+### Discriminated Union

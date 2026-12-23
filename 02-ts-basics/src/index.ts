@@ -1,85 +1,63 @@
-// let x: string;
-
-// x = "Hello World!!!!";
-// console.log("X : ", x);
-
-// Implicit Types - Type inference
-// let y = 101;
-
-// y = "Hello";
-
-// console.log("Y : ", y);
-
-// Explicit Types
-// let x: string;
-
-// x = "Hello";
-
-// Structural Type
-
-// type Employee = {
-//     id: string;
-//     name: string;
-// }
-
-// let john: Employee;
-
-// john = {
-//     id: "e001",
-//     name : "John Doe"
-// }
-
-let varNumber: number;
-varNumber = 201;
-
-let varString: string;
-varString = "Good Morning!";
-
-let varBoolean: boolean;
-varBoolean = true;
-varBoolean = false;
-
-let varArray: Array<string>;
-varArray = ["Monica", "Joey", "Ross"];
-
-let varDate: Date;
-varDate = new Date("Dec 22, 2026");
-
-let varTuple: [string, number];
-varTuple = ["John Doe", 32];
-
-let varFunction: Function;
-varFunction = () => {};
-
-let varObject: Object;
-varObject = {};
-
-let varAny: any;
-varAny = 201;
-varAny = "Hello";
-console.log(varAny.toUpperCase());
-varAny = true;
-
-let varNull: string | null;
-varNull = null;
-varNull = "";
-
-let varUnion: string | number;
-varUnion = "Twenty-two";
-varUnion = 22;
-
-let varUnknown: unknown;
-varUnknown = "This is unknown value";
-if (typeof varUnknown === "string") {
-  console.log(varUnknown.toUpperCase());
-}
-varUnknown = 299;
-varUnknown = ["", "", ""];
-
-function alwaysThrowError(): never {
-  throw new Error("Something went wrong.");
+// OBJECT TRANSFORMATION HELPERS
+interface User {
+  id: string;
+  name: string;
+  email: string;
 }
 
-let varUndefined: number | undefined;
-varUndefined = undefined;
-varUndefined = 199;
+type CreateUserDto = Omit<User, "id">;
+
+let newUser: CreateUserDto = {
+  name: "John Doe",
+  email: "john@test.com",
+};
+
+type UpdateUserDto = Partial<User>;
+
+let updatedUserOne: UpdateUserDto = {
+  name: "John Doe",
+};
+let updatedUserTwo: UpdateUserDto = {
+  email: "jenny@test.com",
+};
+
+type ResponseUserDto = Pick<User, "name" | "email">;
+
+let response: ResponseUserDto = {
+  name: "",
+  email: "",
+};
+
+type UserRoles = Record<"Admin" | "Editor", boolean>;
+let role: UserRoles = {
+  Admin: true,
+  Editor: false,
+};
+
+// UNION & NONNULLABILITY HELPERS
+type Status = "SUCCESS" | "PENDING" | "REJECTED" | null;
+
+type ActiveStatus = Exclude<Status, "REJECTED" | null>;
+
+let loginStatus: ActiveStatus = "PENDING";
+
+type CleanStatus = NonNullable<Status>;
+
+let logoutStatus: CleanStatus = "SUCCESS";
+
+// FUNCTION AND ASYNC HELPERS
+
+async function fetchUser(id: number, email: string) {
+  return { id: 201, email: "john@test" };
+}
+
+type FetchUserParameter = Parameters<typeof fetchUser>;
+let suppliedParameter: FetchUserParameter = [199, "jenny@test"];
+
+type FetchUserReturned = ReturnType<typeof fetchUser>;
+let userPromise: FetchUserReturned = new Promise((resolve) =>
+  resolve({ id: 101, email: "monica@test" }),
+);
+
+type ResolvedUser = Awaited<FetchUserReturned>;
+let data: ResolvedUser = { id: 201, email: "test@test.com" };
