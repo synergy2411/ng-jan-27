@@ -1,150 +1,58 @@
 "use strict";
+// GENERICS
 Object.defineProperty(exports, "__esModule", { value: true });
-let newUser = {
-    name: "John Doe",
-    email: "john@test.com",
-};
-let updatedUserOne = {
-    name: "John Doe",
-};
-let updatedUserTwo = {
-    email: "jenny@test.com",
-};
-let response = {
-    name: "",
-    email: "",
-};
-let role = {
-    Admin: true,
-    Editor: false,
-};
-let loginStatus = "PENDING";
-let logoutStatus = "SUCCESS";
-// FUNCTION AND ASYNC HELPERS
-async function fetchUser(id, email) {
-    return { id: 201, email: "john@test" };
+function addAtBeginning(item, collection) {
+    return [item, ...collection];
 }
-let suppliedParameter = [199, "jenny@test"];
-let userPromise = new Promise((resolve) => resolve({ id: 101, email: "monica@test" }));
-let data = { id: 201, email: "test@test.com" };
-// DISCRIMINATED UNION - Narrow-down type
-// interface ApiResponse {
-//     status: "pending" | "success" | "error",
-//     response: string[],
-//     errorMessage : string
-// }
-// type PendingStatus = {
-//   status: "pending";
-// };
-// type SuccessStatus = {
-//   status: "success";
-//   data: string[];
-// };
-// type ErrorStatus = {
-//   status: "error";
-//   errorMessage: string;
-// };
-// type ResponseType = PendingStatus | SuccessStatus | ErrorStatus;
-// function handleResponse(response: ResponseType) {
-//   switch (response.status) {
-//     case "pending":
-//       return "Loading....";
-//     case "success":
-//       return `Data arrived with length : ${response.data.length}`;
-//     case "error":
-//       return `Error Caught with message : ${response.errorMessage}`;
-//   }
-// }
-// CUSTOM PREDICATE - "Parameter is <SOMETHING>"
-// function isString(value: unknown): value is string {
-//   return typeof value === "string";
-// }
-// function logUpperCase(input: unknown) {
-//   if (isString(input)) {
-//     console.log("UpperCase : ", input.toUpperCase());
-//   }
-//   throw new Error("Not a String");
-// }
-// logUpperCase(201);
-// interface UserProfile {
-//   id: string;
-//   name: string;
-// }
-// interface ApiError {
-//   message: string;
-//   code: number;
-// }
-// function isApiError(resp: unknown): resp is ApiError {
-//   return (
-//     typeof resp === "object" &&
-//     resp !== null &&
-//     "message" in resp &&
-//     typeof (resp as ApiError).message === "string"
-//   );
-// }
-// function handleResponse(response: UserProfile | ApiError) {
-//   if (isApiError(response)) {
-//     throw new Error("API response Error caught : " + response.message);
-//   } else {
-//     console.log("Welcome ", response.name);
-//   }
-// }
-// CLASSES IN TYPESCRIPT
-class Person {
-    name;
-    constructor(name) {
-        this.name = name;
+const numberArray = addAtBeginning(98, [99, 91, 94, 95]);
+console.log(typeof numberArray[0]); // number
+const stringArray = addAtBeginning("Joey", [
+    "Monica",
+    "Ross",
+    "Rachel",
+]);
+console.log(typeof stringArray[0]); // string
+const todoArray = addAtBeginning({ id: 99, label: "shopping" }, [
+    { id: 100, label: "planting" },
+    { id: 101, label: "insurance" },
+]);
+console.log(typeof todoArray[0]); // object
+class Stack {
+    items = [];
+    addItem(item) {
+        this.items.push(item);
     }
-    getDetails() {
-        return this.name;
+    getItems() {
+        return this.items.slice(0);
+    }
+    removeItem(index) {
+        // remove item based on index
+        this.items.splice(index, 1);
     }
 }
-class Student extends Person {
-    studId;
-    //   private studId: number;
-    _enrolledIn = "";
-    static numOfEnrollment = 0;
-    constructor(studId, name) {
-        super(name);
-        this.studId = studId;
-        // this.studId = id;
-        Student.numOfEnrollment += 1;
-    }
-    get enrolledIn() {
-        return this._enrolledIn;
-    }
-    set enrolledIn(value) {
-        this._enrolledIn = value;
-    }
-    getDetails() {
-        return `Student ID : ${this.studId}
-        Student Name : ${super.getDetails()}
-        Enrolled In : ${this.enrolledIn}
-        Enrollment Number : #${Student.numOfEnrollment}
-        `;
+const todoStack = new Stack();
+todoStack.addItem({ id: 101, label: "renew car insurance" });
+todoStack.addItem({ id: 102, label: "pot the plants" });
+console.log(todoStack.getItems());
+todoStack.removeItem(1);
+console.log(todoStack.getItems());
+let serverOne = {
+    resourceName: "Server 1",
+    resourceLocation: 14.44,
+};
+// DECORATORS
+function log(method, context) {
+    return function (...args) {
+        console.log(`${String(context.name)} with argument : ${args}`);
+        return method.apply(this, args);
+    };
+}
+class Test {
+    @log
+    sum(a, b) {
+        return a + b;
     }
 }
-let monica = new Student(199, "Monica Geller");
-monica.enrolledIn = "Awesome Angular Course";
-console.log(monica.getDetails());
-class Recipe {
-    execute() {
-        this.prepare();
-        this.cook();
-        this.cleanUp();
-    }
-}
-class Tea extends Recipe {
-    prepare() {
-        console.log("Take tea leafs and sugar");
-    }
-    cook() {
-        console.log("boil the water");
-    }
-    cleanUp() {
-        console.log("clean up the dishes");
-    }
-}
-const t = new Tea();
-t.execute();
+const t = new Test();
+console.log(t.sum(2, 4));
 //# sourceMappingURL=index.js.map
