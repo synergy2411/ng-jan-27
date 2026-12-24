@@ -27,3 +27,10 @@
 
 - Multiple objects share common literal property
 - Skips multiple null checks
+
+### Decorators: used for meta-programming; change the default behaviour of objects
+
+- Class : @Component, @Directive, @Injectable, @Pipe
+- Method : @HostListener
+- Property : @Input, @Output, @hostBinding
+- Parameter : @Optional, @Skip, @Host etc

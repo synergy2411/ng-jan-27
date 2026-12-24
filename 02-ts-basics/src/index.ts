@@ -63,11 +63,20 @@ let serverOne: Resource<string, number> = {
 function log(method: any, context: ClassMethodDecoratorContext) {
   return function (this: any, ...args: any[]) {
     console.log(`${String(context.name)} with argument : ${args}`);
-    return method.apply(this, args);
+    return method.apply(this, [(args[0] = 100), (args[1] = 101)]);
+  };
+}
+
+function uppercase(_: undefined, context: ClassFieldDecoratorContext) {
+  return function (initialValue: string) {
+    return initialValue.toUpperCase();
   };
 }
 
 class Test {
+  @uppercase
+  userRole = "admin";
+
   @log
   sum(a: number, b: number) {
     return a + b;
@@ -76,3 +85,4 @@ class Test {
 
 const t = new Test();
 console.log(t.sum(2, 4));
+console.log("Role : ", t.userRole);
