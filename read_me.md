@@ -34,3 +34,57 @@
 - Method : @HostListener
 - Property : @Input, @Output, @hostBinding
 - Parameter : @Optional, @Skip, @Host etc
+
+### Generics : placeholder for data types
+
+- 'extends' impose the constraint on datatype
+
+### Promise : plcaeholder for future value
+
+- Pending : yet to complete
+- Settled : completed; either resolve or reject
+
+- then()
+- async...await
+
+# Angular & Other JS libraries / framework
+
+- Angular : 2014; Framework; Component based, form validation, create single page apps, ajax calls, animation, DOM manipulation, MV\* PAttern, SSR etc
+- AngularJS (v1.x) : Library (2011)
+- React : Small library (35-40kb); renders the UI quickly; State, Props, VDOM, Reconciliation process, diffing algo etc, Component based
+- Vue : Progressive framework; best of both Angular and React
+- jQuery : DOM Manipulation, Animation, AJAX calls
+- NextJS (SSR): Server side React; runs very fast in browser
+- Knockout : MVVM Pattern with two way data binding
+- Backbone : MVC pattern at client side
+- Stencil : Component based; VDOM
+- Electron : Desktop apps using JS
+- Polymer : Create Rich Web components
+- Ember : frequent changes
+
+## Angular CLI (ng) Tool
+
+- Project structure
+- Angular building blocks
+- Configuration
+
+- npm install @angular/cli@22 -g
+- ng version
+- ng new ng-workspace --create-application=false [Generate angular workspace; multple angular apps / libraries]
+- ng new ng-app [generate single angular app]
+- cd ng-app
+- npm start
+
+### Angular CLI (ng) Tool
+
+- ng generate component path/to/component
+
+### Semantic Versioning
+
+X.Y.Z
+Major.Minor.Patch
+
+^
+~
+
+### Angular Bootstrap Process

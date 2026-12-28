@@ -1,0 +1,8 @@
+<h2>User component loaded.</h2>
+
+<img [src]="user.avatar" [alt]="user.firstName" />
+<button (click)="sayHello(user.firstName)">Greet</button>
+
+<h3>{{ user.firstName }} {{ user.lastName }}</h3>
+
+<p>Date of Birth : <span [innerText]="user.dob"></span></p>
