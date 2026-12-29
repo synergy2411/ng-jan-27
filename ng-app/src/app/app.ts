@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { Users } from './demo/components/users/users';
+import { Signals } from './demo/components/signals/signals';
 
 @Component({
-  imports: [Users],
+  imports: [Signals],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

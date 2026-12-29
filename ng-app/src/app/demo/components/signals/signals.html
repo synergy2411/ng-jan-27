@@ -1,0 +1,30 @@
+<h2>Signals Demo</h2>
+
+<h4>Point : {{ point() }}</h4>
+
+<button class="btn btn-primary" (click)="increase()">Increase</button>
+<button class="btn btn-secondary" (click)="decrease()">Decrease</button>
+<button class="btn btn-dark" (click)="reset()">Reset</button>
+
+<hr />
+
+<button class="btn btn-primary" (click)="changeShippingOptions()">Change Shipping Options</button>
+
+<div class="row">
+  <div class="col-4">
+    <h5>Shipping Options :</h5>
+    <select
+      name="shippingOpts"
+      class="form-control"
+      #selectInput
+      (change)="onSelectOption(selectInput.value)"
+    >
+      @for (option of shippingOptions(); track $index) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+  </div>
+  <div class="col-4">
+    <h5>Selected Option : {{ selectedOption() }}</h5>
+  </div>
+</div>

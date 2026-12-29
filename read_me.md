@@ -88,3 +88,9 @@ Major.Minor.Patch
 ~
 
 ### Angular Bootstrap Process
+
+npx : executable
+
+### Bootstrap installation
+
+> npm install bootstrap@5
