@@ -94,3 +94,11 @@ npx : executable
 ### Bootstrap installation
 
 > npm install bootstrap@5
+
+### Signals
+
+- signal()
+- linkedSignal():
+  > based on source signals and resets whenever the source signal changes
+  > linkedSignals will have thier own state which can be independently set() and update()
+- computed() : drived from source and read-only

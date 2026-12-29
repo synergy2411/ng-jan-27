@@ -1,4 +1,4 @@
-import { Component, linkedSignal, signal } from '@angular/core';
+import { Component, computed, effect, linkedSignal, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,9 +9,17 @@ import { Component, linkedSignal, signal } from '@angular/core';
 export class Signals {
   point = signal<number>(10);
 
+  computedPoint = computed(() => this.point() * 2);
+
   shippingOptions = signal<string[]>(['standard', 'express', 'overnight']);
 
   selectedOption = linkedSignal<string>(() => this.shippingOptions()[0]);
+
+  constructor() {
+    effect(() => {
+      console.log('The value of Point is : ', this.point());
+    });
+  }
 
   increase() {
     this.point.update((prevValue) => (prevValue += 1));
