@@ -1,7 +1,13 @@
 <div class="container">
   <h1>Hello App!!</h1>
 
-  <app-parent></app-parent>
+  <button class="btn btn-primary" (click)="title.set('The Changed title')">Change title</button>
+
+  <button class="btn btn-secondary" (click)="toggle.update((v) => !v)">Toggle</button>
+  @if (toggle()) {
+    <app-life-cycle [title]="title()"></app-life-cycle>
+  }
+  <!-- <app-parent></app-parent> -->
   <!-- <app-signals></app-signals> -->
   <!-- <app-users></app-users> -->
 </div>

@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
-import { Users } from './demo/components/users/users';
-import { Signals } from './demo/components/signals/signals';
-import { Parent } from './demo/components/nested/parent/parent';
+import { LifeCycle } from './demo/components/life-cycle/life-cycle';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [Parent],
+  imports: [LifeCycle, FormsModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('ng-app');
+  title = signal('ng-app');
+  toggle = signal(false);
 }
