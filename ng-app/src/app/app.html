@@ -1,13 +1,29 @@
 <div class="container">
   <h1>Hello App!!</h1>
 
-  <button class="btn btn-primary" (click)="title.set('The Changed title')">Change title</button>
+  <!-- <button class="btn btn-primary" (click)="title.set('The Changed title')">Change title</button>
 
   <button class="btn btn-secondary" (click)="toggle.update((v) => !v)">Toggle</button>
   @if (toggle()) {
     <app-life-cycle [title]="title()"></app-life-cycle>
-  }
+  } -->
   <!-- <app-parent></app-parent> -->
   <!-- <app-signals></app-signals> -->
   <!-- <app-users></app-users> -->
+
+  <button #btnShowUsers type="button">Show users</button>
+
+  <button (click)="onLogin()" class="btn btn-primary">Login</button>
+
+  <h3>Current Role : {{ role() }}</h3>
+
+  @defer (when isAdmin(); on timer(5000)) {
+    <app-users></app-users>
+  } @placeholder {
+    <p>Your content will appear here.</p>
+  } @loading {
+    <p>Loading...</p>
+  } @error {
+    <p>Something went wrong</p>
+  }
 </div>
