@@ -1,7 +1,16 @@
 <h3>Child Component</h3>
 
+<!-- Create slot which will be filled by parent template -->
+<ng-content select="header"></ng-content>
+
 <h5>Title : {{ title() }}</h5>
 <h5>Greet : {{ greet() }}</h5>
+<h5>Point : {{ point() }}</h5>
+<button class="btn btn-primary" (click)="point.update((v) => v + 1)">Increase</button>
+
+<ng-content></ng-content>
 
 <hr />
 <button (click)="onClick()">Send to Parent</button>
+
+<ng-content select="footer"></ng-content>

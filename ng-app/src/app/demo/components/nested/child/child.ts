@@ -1,7 +1,8 @@
-import { Component, EventEmitter, input, Input, output, Output } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-child',
   styleUrl: './child.css',
   templateUrl: './child.html',
@@ -12,6 +13,7 @@ export class Child {
 
   title = input.required<string>();
   greet = input();
+  point = model(0);
 
   // @Output() childEvent = new EventEmitter<string>();
 

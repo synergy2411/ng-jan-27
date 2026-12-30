@@ -1,3 +1,14 @@
 <h2>Parent Component</h2>
+<h3>Model : {{ title() }}</h3>
+<h3>Parent Point : {{ parentPoint() }}</h3>
 
-<app-child (childEvent)="messageFromChild($event)" [greet]="greet" [title]="title()"></app-child>
+<app-child
+  [(point)]="parentPoint"
+  (childEvent)="messageFromChild($event)"
+  [greet]="greet"
+  [title]="title()"
+>
+  <header>Header info</header>
+  <main>Main Content</main>
+  <footer>Footer info</footer>
+</app-child>

@@ -97,8 +97,15 @@ npx : executable
 
 ### Signals
 
-- signal()
+- signal(): .set() and .update()
 - linkedSignal():
   > based on source signals and resets whenever the source signal changes
   > linkedSignals will have thier own state which can be independently set() and update()
 - computed() : drived from source and read-only
+- effect() : runs the side effect whenever the signal inside it will change
+- model()
+
+## Nested Component Communication
+
+- Parent to child -> @Input() / input()
+- Child to parent -> @Output() + EventEmitter / output()

@@ -11,6 +11,8 @@ export class Parent {
   title = signal('Hello world');
   greet = 'Good Morning';
 
+  parentPoint = signal(10);
+
   messageFromChild(title: string) {
     alert(`Child says : ${title}`);
   }
