@@ -1,21 +1,12 @@
-import { Component, computed, signal } from '@angular/core';
-import { LifeCycle } from './demo/components/life-cycle/life-cycle';
-import { FormsModule } from '@angular/forms';
-import { Users } from './demo/components/users/users';
+import { Component, signal } from '@angular/core';
+import { DirectiveExample } from './demo/components/directive-example/directive-example';
 
 @Component({
-  imports: [Users],
+  imports: [DirectiveExample],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
   title = signal('ng-app');
-  toggle = signal(false);
-  role = signal('guest');
-  isAdmin = computed(() => this.role() === 'admin');
-
-  onLogin() {
-    this.role.set('admin');
-  }
 }

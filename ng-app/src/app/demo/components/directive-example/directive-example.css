@@ -1,0 +1,8 @@
+.feature {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.my-border {
+  border: 2px green solid;
+}

@@ -1,0 +1,17 @@
+<h2>Directive Example Component</h2>
+<h4>Attribute Directive</h4>
+
+<button class="btn btn-primary" (click)="darkTheme()">Dark Theme</button>
+<button class="btn btn-secondary" (click)="lightTheme()">Light Theme</button>
+
+<h5>NgStyle</h5>
+<p [ngStyle]="dynamicStyle">
+  Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim repudiandae quidem alias accusantium
+  perferendis sint rem autem quibusdam fugit ad!
+</p>
+
+<h5>NgClass</h5>
+<p [ngClass]="dynamicClasses" (mouseenter)="mouseEntered()" (mouseleave)="mouseLeft()">
+  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Cum reprehenderit dolorum eveniet saepe.
+  Consectetur facere minus odio dolore voluptate aliquid.
+</p>
